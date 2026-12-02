@@ -1,0 +1,54 @@
+package augustosls.simplificado.domain;
+
+import augustosls.simplificado.dto.funcionario.FuncionarioAtualizarDadosDTO;
+import augustosls.simplificado.dto.funcionario.FuncionarioDTO;
+import jakarta.persistence.*;
+import jakarta.validation.Valid;
+import lombok.*;
+
+@Table(name = "funcionarios")
+@Entity(name = "Funcionario")
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Getter
+public class Funcionario {
+
+    @Id @GeneratedValue(strategy= GenerationType.IDENTITY)
+    private Long funcional;
+
+    @Setter
+    private String nome;
+
+    @Setter
+    private String email;
+
+    @Setter
+    private boolean ativo;
+
+    @Setter
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "departamento_id")
+    private Departamento departamento;
+
+    public Funcionario(FuncionarioDTO dados, Departamento departamento) {
+        this.ativo = true;
+        this.nome = dados.nome();
+        this.email = dados.email();
+        this.departamento = departamento;
+    }
+
+
+    // Verificar como atualizar o departamento
+    public void atualizarInformacoes(@Valid FuncionarioAtualizarDadosDTO dados){
+        if(dados.nome() != null){
+            this.nome = dados.nome();
+        }
+        if(dados.email() != null){
+            this.email = dados.email();
+        }
+
+    }
+
+    public void excluir() {
+        this.ativo = false;
+    }
+}
