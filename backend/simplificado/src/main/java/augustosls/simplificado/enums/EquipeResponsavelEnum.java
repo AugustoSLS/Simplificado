@@ -1,6 +1,6 @@
 package augustosls.simplificado.enums;
 
-public enum EquipEResponsavelEnum {
+public enum EquipeResponsavelEnum {
     CENTRAL,
     BACKOFFICE,
     LOCAL,
