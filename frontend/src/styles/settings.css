@@ -1,0 +1,44 @@
+.settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    height: 100vh;
+}
+
+.settings span {
+    height: 40%;
+    margin: 0 1rem 0 1rem;
+    border: 1px solid var(--border);
+}
+
+.settings h2 {
+    justify-self: center;
+    margin-bottom: 1rem;
+}
+
+.settings-wrapper {
+    display: grid;
+    grid-template-columns: 150px 150px;
+    gap: 1rem;
+}
+
+.settings-wrapper div {
+    background: var(--bg-muted);
+    width: 150px;
+    height: 150px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+}
+
+.settings-wrapper svg {
+    color: var(--font-color);
+}
+

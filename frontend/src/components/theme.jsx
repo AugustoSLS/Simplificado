@@ -1,7 +1,7 @@
 import {useState, useEffect } from 'react';
 import { Sun, Moon } from 'lucide-react';
 
-import  '../styles/theme.css'
+import '../styles/theme.css'
 
 export default function Theme() {
     const [tema, setTema] = useState(localStorage.getItem('tema') || 'light');
