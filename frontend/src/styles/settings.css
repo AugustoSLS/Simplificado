@@ -27,18 +27,34 @@
 }
 
 .settings-wrapper div {
-    background: var(--bg-muted);
+    border: 2px solid var(--border);
     width: 150px;
     height: 150px;
+    border-radius: 15px;
 
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
 
-    border-radius: 15px;
+    color: var(--font-color);
+    font-weight: bold;
+}
+
+.settings-wrapper a {
+    text-decoration: none;
+}
+
+.settings-wrapper div:hover  {
+    cursor: pointer;
+
+    position: relative;
+    bottom: 1px;
+    box-shadow: 0 0 3px 0 var(--shadow);
 }
 
 .settings-wrapper svg {
     color: var(--font-color);
+    width: 3rem;
+    height: 3rem;
 }
-

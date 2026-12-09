@@ -7,13 +7,15 @@
     border 0.2s linear,
     color 0.2s linear,
     stroke 0.2s linear,
-    fill 0.2s linear;
+    fill 0.2s linear,
+    box-shadow 0.2s linear;
 }
 
 :root {
   --bg:  #fff;
   --bg-muted: #bebebe;
   --border: #CC092F;
+  --shadow: #000;
   --svg-color: #000;
   --font-color: #000;
 
@@ -38,6 +40,7 @@
 
 [data-theme="dark"] {
   --bg: #333;
+  --shadow: #fff;
   --svg-color: #fff;
   --font-color: #fff;
 }

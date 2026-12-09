@@ -1,4 +1,4 @@
-import { Users } from 'lucide-react';
+import { MapPinHouse, Users, BuildingComplex } from 'lucide-react';
 import { NavLink } from 'react-router';
 
 
@@ -12,13 +12,29 @@ export default function Settings() {
                 <div>
                     <h2>Formulários</h2>
                     <div className='settings-wrapper'>
-                        <div>
-                            <NavLink to="/">
+                        <NavLink to="/">
+                            <div>
+                                <MapPinHouse />
+                                <p>Endereços</p>
+                            </div>
+                        </NavLink>
+
+
+                        <NavLink to="/">
+                            <div>
+                                <BuildingComplex />
+                                <p>Departamentos</p>
+                            </div>
+                        </NavLink>
+
+
+                        <NavLink to="/">
+                            <div>
                                 <Users />
-                            </NavLink>
-                        </div>
-                        <div></div>
-                        <div></div>
+                                <p>Funcionários</p>
+                            </div>
+                        </NavLink>
+
                         <div></div>
                     </div>
                 </div>
