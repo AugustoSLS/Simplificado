@@ -2,6 +2,8 @@ package augustosls.simplificado.domain;
 
 import augustosls.simplificado.dto.funcionario.FuncionarioAtualizarDadosDTO;
 import augustosls.simplificado.dto.funcionario.FuncionarioDTO;
+import augustosls.simplificado.enums.NivelAcessoEnum;
+import augustosls.simplificado.enums.PerfilEnum;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import lombok.*;
@@ -25,6 +27,14 @@ public class Funcionario {
     private boolean ativo;
 
     @Setter
+    @Enumerated(EnumType.STRING)
+    private PerfilEnum perfil;
+
+    @Setter
+    @Enumerated(EnumType.STRING)
+    private NivelAcessoEnum acesso;
+
+    @Setter
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "departamento_id")
     private Departamento departamento;
@@ -36,8 +46,6 @@ public class Funcionario {
         this.departamento = departamento;
     }
 
-
-    // Verificar como atualizar o departamento
     public void atualizarInformacoes(@Valid FuncionarioAtualizarDadosDTO dados){
         if(dados.nome() != null){
             this.nome = dados.nome();
@@ -45,7 +53,7 @@ public class Funcionario {
         if(dados.email() != null){
             this.email = dados.email();
         }
-
+        // departamento é atualizado na camada de service
     }
 
     public void excluir() {

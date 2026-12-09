@@ -22,6 +22,8 @@ CREATE TABLE funcionarios (
     funcional BIGSERIAL PRIMARY KEY,
     nome VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
+    perfil VARCHAR(20) DEFAULT 'FUNCIONARIO',
+    acesso VARCHAR(20),
     ativo BOOLEAN DEFAULT TRUE,
     departamento_id BIGINT NOT NULL,
 
