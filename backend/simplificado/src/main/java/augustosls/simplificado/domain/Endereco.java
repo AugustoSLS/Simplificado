@@ -22,6 +22,7 @@ public class Endereco {
     private String bairro;
     private String rua;
     private String numero;
+    private String complemento;
     private String cep;
 
     public Endereco(EnderecoCadastroDTO dados) {
@@ -30,6 +31,7 @@ public class Endereco {
         this.bairro = dados.bairro();
         this.rua = dados.rua();
         this.numero = dados.numero();
+        this.complemento = dados.complemento();
         this.cep = dados.cep();
     }
 

@@ -7,7 +7,7 @@ CREATE TABLE enderecos (
     numero VARCHAR(10) NOT NULL,
     complemento VARCHAR(150) NOT NULL,
     cep VARCHAR(9) NOT NULL
-)
+);
 
 CREATE TABLE departamentos (
     id BIGINT PRIMARY KEY,

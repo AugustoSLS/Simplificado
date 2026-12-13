@@ -17,6 +17,6 @@ public record DepartamentoCadastroDTO(
         Long centroCusto,
 
         @NotNull@Positive
-        Endereco enderecoId
+        Long enderecoId
 ) {
 }

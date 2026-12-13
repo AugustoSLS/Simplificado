@@ -1,6 +1,7 @@
 package augustosls.simplificado.dto.endereco;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
 public record EnderecoCadastroDTO(
@@ -20,6 +21,8 @@ public record EnderecoCadastroDTO(
 
         @NotBlank
         String numero,
+
+        String complemento,
 
         @NotBlank
         @Pattern(regexp = "\\d{5}-?\\d{3}", message = "CEP inválido")

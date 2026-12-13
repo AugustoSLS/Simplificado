@@ -1,7 +1,7 @@
 package augustosls.simplificado.domain;
 
 import augustosls.simplificado.dto.funcionario.FuncionarioAtualizarDadosDTO;
-import augustosls.simplificado.dto.funcionario.FuncionarioDTO;
+import augustosls.simplificado.dto.funcionario.FuncionarioCadastrarDTO;
 import augustosls.simplificado.enums.NivelAcessoEnum;
 import augustosls.simplificado.enums.PerfilEnum;
 import jakarta.persistence.*;
@@ -28,7 +28,7 @@ public class Funcionario {
 
     @Setter
     @Enumerated(EnumType.STRING)
-    private PerfilEnum perfil;
+    private PerfilEnum perfil = PerfilEnum.FUNCIONARIO;
 
     @Setter
     @Enumerated(EnumType.STRING)
@@ -39,7 +39,7 @@ public class Funcionario {
     @JoinColumn(name = "departamento_id")
     private Departamento departamento;
 
-    public Funcionario(FuncionarioDTO dados, Departamento departamento) {
+    public Funcionario(FuncionarioCadastrarDTO dados, Departamento departamento) {
         this.ativo = true;
         this.nome = dados.nome();
         this.email = dados.email();

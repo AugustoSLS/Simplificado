@@ -1,7 +1,7 @@
 package augustosls.simplificado.controller;
 
 import augustosls.simplificado.dto.funcionario.FuncionarioAtualizarDadosDTO;
-import augustosls.simplificado.dto.funcionario.FuncionarioDTO;
+import augustosls.simplificado.dto.funcionario.FuncionarioCadastrarDTO;
 import augustosls.simplificado.dto.funcionario.FuncionarioListarDTO;
 import augustosls.simplificado.service.FuncionarioService;
 import jakarta.transaction.Transactional;
@@ -13,7 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/funcionario")
+@RequestMapping("/funcionarios")
 public class FuncionarioController {
 
         @Autowired
@@ -21,7 +21,7 @@ public class FuncionarioController {
 
         @PostMapping
         @Transactional
-        public ResponseEntity cadastrar(@RequestBody @Valid FuncionarioDTO dados){
+        public ResponseEntity cadastrar(@RequestBody @Valid FuncionarioCadastrarDTO dados){
             return ResponseEntity.ok(service.cadastrar(dados));
         }
 

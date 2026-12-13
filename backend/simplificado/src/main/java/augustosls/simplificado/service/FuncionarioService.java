@@ -2,7 +2,7 @@ package augustosls.simplificado.service;
 
 import augustosls.simplificado.domain.Funcionario;
 import augustosls.simplificado.dto.funcionario.FuncionarioAtualizarDadosDTO;
-import augustosls.simplificado.dto.funcionario.FuncionarioDTO;
+import augustosls.simplificado.dto.funcionario.FuncionarioCadastrarDTO;
 import augustosls.simplificado.dto.funcionario.FuncionarioListarDTO;
 import augustosls.simplificado.repository.DepartamentoRepository;
 import augustosls.simplificado.repository.FuncionarioRepository;
@@ -20,10 +20,10 @@ public class FuncionarioService {
     private final FuncionarioRepository repository;
 
     @Autowired
-    private final DepartamentoRepository departamentoRepository;
+    private final DepartamentoRepository dRepository;
 
-    public FuncionarioListarDTO cadastrar(FuncionarioDTO dados){
-        var departamento = departamentoRepository
+    public FuncionarioListarDTO cadastrar(FuncionarioCadastrarDTO dados){
+        var departamento = dRepository
                 .findById(dados.departamentoId())
                 .orElseThrow(() -> new RuntimeException("Departamento não encontrado"));
         var funcionario = new Funcionario(dados, departamento);
@@ -37,7 +37,7 @@ public class FuncionarioService {
         funcionario.atualizarInformacoes(dados);
 
         if (dados.departamentoID() != null) {
-            var departamento = departamentoRepository.getReferenceById(dados.departamentoID());
+            var departamento = dRepository.getReferenceById(dados.departamentoID());
             funcionario.setDepartamento(departamento);
         }
 

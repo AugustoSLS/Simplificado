@@ -2,12 +2,16 @@ package augustosls.simplificado.domain.celulares;
 
 import augustosls.simplificado.domain.Funcionario;
 import augustosls.simplificado.domain.celulares.categorias.CategoriasCelulares;
+import augustosls.simplificado.domain.celulares.categorias.ResolucoesCelulares;
+import augustosls.simplificado.domain.celulares.categorias.SubcategoriasCelulares;
 import augustosls.simplificado.enums.EquipeResponsavelEnum;
 import augustosls.simplificado.enums.StatusFormularioEnum;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
 
 @Table(name = "celulares_central")
 @Entity(name = "Celular")
@@ -42,11 +46,11 @@ public class CelularesFormulario {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "subcategoria_id")
     // mesma coisa
-    private String subcategoria;
+    private SubcategoriasCelulares subcategoria;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "resolucaoCategoria_id")
-    private String resolucaoCategoria;
+    private ResolucoesCelulares resolucaoCategoria;
 
     private String descricao;
 
@@ -56,4 +60,7 @@ public class CelularesFormulario {
 
     @Enumerated(EnumType.STRING)
     private StatusFormularioEnum status;
+
+    // Não passar pelo dto
+    private LocalDateTime dataAbertura;
 }
