@@ -1,7 +1,6 @@
 import { MapPinHouse, Users, BuildingComplex } from 'lucide-react';
 import { NavLink } from 'react-router';
 
-
 import '../styles/settings.css';
 
 export default function Settings() {
@@ -12,7 +11,7 @@ export default function Settings() {
                 <div>
                     <h2>Formulários</h2>
                     <div className='settings-wrapper'>
-                        <NavLink to="/">
+                        <NavLink to="/enderecosForm">
                             <div>
                                 <MapPinHouse />
                                 <p>Endereços</p>
@@ -20,7 +19,7 @@ export default function Settings() {
                         </NavLink>
 
 
-                        <NavLink to="/">
+                        <NavLink to="/departamentosForm">
                             <div>
                                 <BuildingComplex />
                                 <p>Departamentos</p>
@@ -28,7 +27,7 @@ export default function Settings() {
                         </NavLink>
 
 
-                        <NavLink to="/">
+                        <NavLink to="/funcionariosForm">
                             <div>
                                 <Users />
                                 <p>Funcionários</p>

@@ -8,10 +8,11 @@ public record EnderecoListarDTO(
         String cidade,
         String bairro,
         String rua,
+        String numero,
         String complemento,
         String cep) {
 
     public EnderecoListarDTO(Endereco dados){
-        this(dados.getId(), dados.getUf(), dados.getCidade(), dados.getBairro(), dados.getRua(), dados.getComplemento(), dados.getCep());
+        this(dados.getId(), dados.getUf(), dados.getCidade(), dados.getBairro(), dados.getRua(), dados.getNumero(), dados.getComplemento(), dados.getCep());
     }
 }

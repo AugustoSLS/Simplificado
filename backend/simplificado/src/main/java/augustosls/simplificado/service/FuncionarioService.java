@@ -20,10 +20,10 @@ public class FuncionarioService {
     private final FuncionarioRepository repository;
 
     @Autowired
-    private final DepartamentoRepository dRepository;
+    private final DepartamentoRepository departamentoRepository;
 
     public FuncionarioListarDTO cadastrar(FuncionarioCadastrarDTO dados){
-        var departamento = dRepository
+        var departamento = departamentoRepository
                 .findById(dados.departamentoId())
                 .orElseThrow(() -> new RuntimeException("Departamento não encontrado"));
         var funcionario = new Funcionario(dados, departamento);
@@ -37,7 +37,7 @@ public class FuncionarioService {
         funcionario.atualizarInformacoes(dados);
 
         if (dados.departamentoID() != null) {
-            var departamento = dRepository.getReferenceById(dados.departamentoID());
+            var departamento = departamentoRepository.getReferenceById(dados.departamentoID());
             funcionario.setDepartamento(departamento);
         }
 

@@ -6,17 +6,18 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Table(name = "resolucoes_celulares")
-@Entity(name = "Resolucao_celular")
+@Table(name = "celulares_resolucoes")
+@Entity(name = "Celular_resolucoes")
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter @Setter
-public class ResolucoesCelulares {
+public class ResCelulares {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String nome;
 
-    // @ManyToOne sub?
+    @ManyToOne @JoinColumn(name = "subcategoria_id")
+    private SubCelulares subcategoria;
 }

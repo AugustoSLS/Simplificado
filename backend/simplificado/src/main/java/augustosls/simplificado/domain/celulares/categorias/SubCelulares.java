@@ -6,17 +6,23 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Table(name = "subcategorias_celulares")
-@Entity(name = "Subcategoria_celular")
+import java.util.List;
+
+@Table(name = "celulares_subcategorias")
+@Entity(name = "Celular_subcategorias")
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter @Setter
-public class SubcategoriasCelulares {
+public class SubCelulares {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String nome;
 
-    // @OneToMany resolucoes??
+    @ManyToOne @JoinColumn(name = "categoria_id")
+    private CatCelulares categoria;
+
+    @OneToMany(mappedBy = "subcategoria")
+    private List<ResCelulares> resolucoes;
 }

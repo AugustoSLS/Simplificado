@@ -9,25 +9,25 @@ export default function Navigation() {
         <nav>
             <ul>
                 <li>
-                    <NavLink to="/a">
+                    <NavLink to="/a" end>
                         <House/>
                     </NavLink>
                 </li>
 
                 <li>
-                    <NavLink to="/b">
+                    <NavLink to="/b" end>
                         <TextSearch/>
                     </NavLink>
                 </li>
 
                 <li>
-                    <NavLink to="/c">
+                    <NavLink to="/" end>
                         <ChartLine/>
                     </NavLink>
                 </li>
 
                 <li>
-                    <NavLink to="/settings">
+                    <NavLink to="/settings" end>
                         <Settings/>
                     </NavLink>
                 </li>
