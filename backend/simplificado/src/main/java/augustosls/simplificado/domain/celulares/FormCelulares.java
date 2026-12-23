@@ -72,6 +72,6 @@ public class FormCelulares {
         this.descricao = dados.descricao();
         this.equipe = dados.equipe();
         this.status = dados.status();
-        this.dataAbertura = LocalDateTime.now();
+        this.dataAbertura = Instant.now();
     }
 }
